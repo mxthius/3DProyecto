@@ -7,7 +7,7 @@ public class PlayerController : MonoBehaviour
     private float speed = 25;
     public InputActionReference moveAction;
     public Vector2 moveInput;
-
+    private Vector3 dimensionesJugador;
     //Variables de salto
     private float gravedad = -50f;
     public float jumpforce = 8f;
@@ -23,11 +23,15 @@ public class PlayerController : MonoBehaviour
     public InputActionReference shoot;
     public InputActionReference interactuar;
     public InputActionReference run;
+    public InputActionReference agacharse;
 
     public GameObject bullet;
 
     public Transform bulletPosition;
 
+    //Variables de transformacion de jugador
+    private bool agachado = false;
+    private float velocidadAgachado = 5f;
 
     //------Variables de vida------//
     public int life = 5;
@@ -39,6 +43,7 @@ public class PlayerController : MonoBehaviour
         shoot.action.Enable();
         interactuar.action.Enable();
         run.action.Enable();
+        agacharse.action.Enable();
     }
 
     private void OnDisable()
@@ -48,6 +53,13 @@ public class PlayerController : MonoBehaviour
         shoot.action.Disable();
         interactuar.action.Disable();
         run.action.Disable();
+        agacharse.action.Disable();
+
+    }
+
+    void Awake()
+    {
+        dimensionesJugador = transform.localScale;
     }
 
     void Start()
@@ -75,9 +87,28 @@ public class PlayerController : MonoBehaviour
         {
             movimiento *= speed;
         }
+
+        //---------------------------------------------------//
+
+        //Agacharse
+
+        // 1. Solo cambia el estado al pulsar
+        if (agacharse.action.WasPressedThisFrame())
+        {
+            agachado = !agachado;
+        }
+
+        // 2. Cada frame, acerca la escala al objetivo
+        float targetScaleY = agachado ? dimensionesJugador.y / 2 : dimensionesJugador.y;
+        float newScaleY = Mathf.Lerp(transform.localScale.y, targetScaleY, Time.deltaTime * velocidadAgachado);
+
+        transform.localScale = new Vector3(dimensionesJugador.x, newScaleY, dimensionesJugador.z);
+
+
+
         //------------- Salto -------------//
         isGround = controller.isGrounded ||
-                   Physics.CheckSphere(groundcheck.position, grounRadius, groundLayer, QueryTriggerInteraction.Ignore);
+        Physics.CheckSphere(groundcheck.position, grounRadius, groundLayer, QueryTriggerInteraction.Ignore);
 
         if (isGround && verticalVelocity < 0f)
             verticalVelocity = -2f;
