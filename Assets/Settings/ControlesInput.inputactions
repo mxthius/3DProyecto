@@ -65,6 +65,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "Linterna",
+                    "type": "Button",
+                    "id": "f9815b76-9d20-432e-8cad-d1169e7ceebf",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -137,7 +147,7 @@
                 {
                     "name": "",
                     "id": "28c46ebe-0339-489e-a03e-de599ae99899",
-                    "path": "<Keyboard>/f",
+                    "path": "<Keyboard>/g",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -175,6 +185,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Agacharse",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d036e1dd-915e-4af5-ac1a-94465faa9610",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Linterna",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

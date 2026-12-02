@@ -5855,6 +5855,7 @@ GameObject:
   - component: {fileID: 1762247876}
   - component: {fileID: 1762247878}
   - component: {fileID: 1762247877}
+  - component: {fileID: 1762247879}
   m_Layer: 0
   m_Name: Spot Light
   m_TagString: Untagged
@@ -5971,6 +5972,20 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &1762247879
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1762247875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8852aeedb98f904409e2bf35f8d143ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Linterna
+  linterna: {fileID: 1762247878}
+  encenderlinterna: {fileID: 1145473623998345515, guid: 86d522d17e96fcc4d94881d279203927, type: 3}
 --- !u!1 &1768168140 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3646857207371614349, guid: 9a504ae37c207cd45b509af93ef49238, type: 3}
