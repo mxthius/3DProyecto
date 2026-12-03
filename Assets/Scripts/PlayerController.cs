@@ -34,7 +34,8 @@ public class PlayerController : MonoBehaviour
     private float velocidadAgachado = 5f;
 
     //------Variables de vida------//
-    public int life = 5;
+    public int life = 100;
+    public bool isdead = false;
 
     private void OnEnable()
     {
@@ -142,22 +143,27 @@ public class PlayerController : MonoBehaviour
 
     private void OnTriggerEnter(Collider colision)
     {
-        if (colision.CompareTag("Cube"))
+        if (colision.CompareTag("Enemigo"))
         {
-            life -= 1;
-            Debug.Log("❤️" + life);
-            Debug.Log("COLISION CUBO 😁😁😁");
-
-            if (life <= 0)
-            {
-                Destroy(gameObject);
-                Debug.Log("MORISTE 🩻🩻");
-            }
+            //DanioJugador(DanioRecibido);
         }
         else if (colision.CompareTag("Circle"))
         {
             Destroy(gameObject);
             Debug.Log("COLISION CIRCULO 😍😍😍");
+        }
+    }
+
+    public void DanioJugador(int DanioRecibido)
+    {
+        life -= DanioRecibido;
+        Debug.Log("Recibiste daño ❤️" + life);
+
+        if (life <= 0)
+        {
+            //Destroy(gameObject);
+            Debug.Log("MORISTE 🩻🩻");
+            isdead = true;
         }
     }
 
@@ -183,4 +189,5 @@ public class PlayerController : MonoBehaviour
             Debug.Log("DISPARO");
         }
     }
+
 }
