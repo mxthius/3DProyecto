@@ -81,7 +81,6 @@ public class PlayerController : MonoBehaviour
         if (run.action.IsPressed())
         {
 
-            Debug.Log("CORRIENDO");
             movimiento *= speed*2;
         }
         else
@@ -116,7 +115,6 @@ public class PlayerController : MonoBehaviour
 
         if (salto.action.WasPressedThisFrame())
         {
-            Debug.Log("Botón de salto presionado. isGround = " + isGround);
 
             if (isGround)
             {
@@ -150,7 +148,6 @@ public class PlayerController : MonoBehaviour
         else if (colision.CompareTag("Circle"))
         {
             Destroy(gameObject);
-            Debug.Log("COLISION CIRCULO 😍😍😍");
         }
     }
 
@@ -169,10 +166,10 @@ public class PlayerController : MonoBehaviour
 
     private void OnTriggerExit(Collider colision)
     {
-        if (colision.CompareTag("Cube"))
-            Debug.Log("SALE DEL  CUBO 👍👍👍👍");
-        else if (colision.CompareTag("Circle"))
-            Debug.Log("SALE DEL CIRCULO 😒😒😒");
+        //if (colision.CompareTag("Cube"))
+        //    Debug.Log("SALE DEL  CUBO 👍👍👍👍");
+        //else if (colision.CompareTag("Circle"))
+        //    Debug.Log("SALE DEL CIRCULO 😒😒😒");
     }
 
     private void Interactuar()
