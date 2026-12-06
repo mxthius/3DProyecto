@@ -1,30 +1,40 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Puerta : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    //private PlayerController PlayerController;
+    //public InputActionReference interactuar;
+
+    private bool dentrodelArea;
+
+    private void Awake()
     {
-        
+        //interactuar = PlayerController.interactuar;
+    }
+    private void OnEnable()
+    {
+        //interactuar.action.Enable();
+
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-
-
-        
+        //if (interactuar.action.WasPressedThisFrame() && dentrodelArea)
+        //{
+        //    Debug.Log("INTERACCION CON PUERTA");
+        //}
     }
-
 
     private void OnTriggerEnter(Collider colision)
     {
         if (colision.CompareTag("AreaInteraccion"))
-        {
-
-            Debug.Log("COLISION CON AREA DE INTERACCION 😎😎");
-
-        }
+            dentrodelArea = true;
     }
 
+    private void OnTriggerExit(Collider colision)
+    {
+        if (colision.CompareTag("AreaInteraccion"))
+            dentrodelArea = false;
+    }
 }
