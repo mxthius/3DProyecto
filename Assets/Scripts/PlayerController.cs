@@ -175,7 +175,8 @@ public class PlayerController : MonoBehaviour
     private void Interactuar()
     {
         if (interactuar.action.WasPressedThisFrame())
-            Debug.Log("Interactua 👁️👁️👁️");
+            //Debug.Log("Interactua 👁️👁️👁️")
+                ;
     }
 
     private void disparo()
