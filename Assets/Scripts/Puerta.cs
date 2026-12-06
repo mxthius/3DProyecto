@@ -30,17 +30,13 @@ public class Puerta : MonoBehaviour
 
     private void Update()
     {
-        if (dentrodelArea)
-        {
 
-            if (interactuar.action.WasPressedThisFrame())
+            if (interactuar.action.WasPressedThisFrame() && dentrodelArea)
             {
                 Debug.Log("INTERACCION CON PUERTA");
             }
 
-            //Debug.Log("DENTRO DEL CON PUERTA");
 
-        }
     }
 
     private void OnTriggerEnter(Collider colision)
