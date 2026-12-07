@@ -5,14 +5,12 @@ public class PlayerController : MonoBehaviour
 {
     private CharacterController controller;
     private float speed = 25;
-    public InputActionReference moveAction;
     public Vector2 moveInput;
     private Vector3 dimensionesJugador;
     //Variables de salto
     private float gravedad = -50f;
     public float jumpforce = 8f;
     private float verticalVelocity;
-    public InputActionReference salto;
     public Transform groundcheck;
     public float grounRadius = 0.3f;
     public LayerMask groundLayer;
@@ -20,10 +18,16 @@ public class PlayerController : MonoBehaviour
 
     public Animator anim;
 
+    //--------Controles de usuario----------------//
+    public InputActionReference moveAction;
+    public InputActionReference salto;
     public InputActionReference shoot;
     public InputActionReference interactuar;
     public InputActionReference run;
     public InputActionReference agacharse;
+    public InputActionReference abrirInventario;
+
+    //--------------------------------------------//
 
     public GameObject bullet;
 
@@ -45,6 +49,8 @@ public class PlayerController : MonoBehaviour
         interactuar.action.Enable();
         run.action.Enable();
         agacharse.action.Enable();
+        abrirInventario.action.Enable();
+
     }
 
     private void OnDisable()
@@ -55,6 +61,8 @@ public class PlayerController : MonoBehaviour
         interactuar.action.Disable();
         run.action.Disable();
         agacharse.action.Disable();
+        abrirInventario.action.Disable();
+
 
     }
 
