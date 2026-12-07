@@ -4318,7 +4318,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Puerta
   puertatransform: {fileID: 0}
   duracion: 1
-  anguloApertura: 90
 --- !u!1 &1070938612 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -5192037132094803371, guid: 9a504ae37c207cd45b509af93ef49238, type: 3}
@@ -6539,7 +6538,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Puerta
   puertatransform: {fileID: 1069538652}
   duracion: 1
-  anguloApertura: 90
 --- !u!1 &1714382012 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5807272027349791219, guid: 9a504ae37c207cd45b509af93ef49238, type: 3}

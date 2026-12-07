@@ -17,7 +17,7 @@ public class Puerta : MonoBehaviour
     //Varialbes de rotacion
     public Transform puertatransform;
     [SerializeField] private float duracion = 1f;
-    [SerializeField] private float anguloApertura = 90f;
+    private float anguloApertura = -90f;
 
     private bool abierta = false;
     private bool moviendose = false;
