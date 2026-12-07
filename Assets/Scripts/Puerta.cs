@@ -1,11 +1,12 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Puerta : MonoBehaviour
 {
     private PlayerController PlayerController;
-    public InputActionReference interactuar;
-    public TextoCentral TextoCentral;
+    private InputActionReference interactuar;
+    private TextoCentral TextoCentral;
     private Vector3 dimensionesPuerta;
 
     private string descripcionTexto;
@@ -14,7 +15,15 @@ public class Puerta : MonoBehaviour
 
 
     //Varialbes de rotacion
-    private float rotacionHorizontal = 0f;
+    public Transform puertatransform;
+    [SerializeField] private float duracion = 1f;
+    [SerializeField] private float anguloApertura = 90f;
+
+    private bool abierta = false;
+    private bool moviendose = false;
+    private Quaternion rotacionCerrada;
+    private Quaternion rotacionAbierta;
+    //private IEnumerator IEnumerator;
 
 
     private void Start()
@@ -26,7 +35,11 @@ public class Puerta : MonoBehaviour
         TextoCentral = GameObject.Find("TextoCentral").GetComponent<TextoCentral>();
         descripcionTexto = "Pulsa el botón '" + interactuar.action.GetBindingDisplayString() + "' para abrir.";
 
-}
+        rotacionCerrada = puertatransform.localRotation;
+        rotacionAbierta = rotacionCerrada * Quaternion.Euler(puertatransform.localRotation.x, anguloApertura, puertatransform.localRotation.z);
+
+
+    }
     private void Awake()
     {
         //interactuar = PlayerController.interactuar;
@@ -42,34 +55,35 @@ public class Puerta : MonoBehaviour
 
        if (interactuar.action.WasPressedThisFrame() && dentrodelArea)
        {
+
+            if (!moviendose) {
             Debug.Log("INTERACCION CON PUERTA");
 
-            //StartCoroutine(Rotar(abierta ? rotacionCerrada : rotacionAbierta));
-            //abierta = !abierta;
+            StartCoroutine(Rotar(abierta ? rotacionCerrada : rotacionAbierta));
+            abierta = !abierta;
 
-
+            }
         }
 
 
     }
 
-    //private IEnumerator Rotar(Quaternion destino)
-    //{
-    //    moviendose = true;
-    //    Quaternion inicio = objetoARotar.localRotation;
-    //    float t = 0f;
+    private IEnumerator Rotar(Quaternion destino)
+    {
+        moviendose = true;
+        Quaternion inicio = puertatransform.localRotation;
+        float t = 0f;
 
-    //    while (t < 1f)
-    //    {
-    //        t += Time.deltaTime / duracion;
-    //        objetoARotar.localRotation = Quaternion.Slerp(inicio, destino, t);
-    //        yield return null;
-    //    }
+        while (t < 1f)
+        {
+            t += Time.deltaTime / duracion;
+            puertatransform.localRotation = Quaternion.Slerp(inicio, destino, t);
+            yield return null;
+        }
 
-    //    objetoARotar.localRotation = destino;
-    //    moviendose = false;
-    //}
-
+        puertatransform.localRotation = destino;
+        moviendose = false;
+    }
     private void OnTriggerEnter(Collider colision)
     {
         if (colision.CompareTag("AreaInteraccion"))
