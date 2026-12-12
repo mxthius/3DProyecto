@@ -8,6 +8,12 @@ public class Linterna : MonoBehaviour
     public Light linterna;
     public InputActionReference encenderlinterna;
 
+    //Sonidos
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip audioEncendido;
+
+
+
     private bool linternaEncendida = false;
 
     private void OnEnable()
@@ -24,7 +30,11 @@ public class Linterna : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        if (audioSource == null)
+            audioSource = GetComponent<AudioSource>();
+
+        audioSource.clip = audioEncendido;
+        audioSource.loop = false;
     }
 
     // Update is called once per frame
@@ -35,6 +45,7 @@ public class Linterna : MonoBehaviour
         if (encenderlinterna.action.WasPressedThisFrame())
         {
             linternaEncendida = !linternaEncendida;
+            audioSource.Play();
         }
 
         linterna.enabled = linternaEncendida;

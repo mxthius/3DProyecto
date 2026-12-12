@@ -14,6 +14,11 @@ public class RecogerColeccionable : MonoBehaviour
 
     public string nombreObjetoColeccionable;
 
+    //Sonidos
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip audiotomarobjeto;
+
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -25,21 +30,35 @@ public class RecogerColeccionable : MonoBehaviour
         descripcionTexto = "Pulsa el botón '" + interactuar.action.GetBindingDisplayString() + "' para recoger.";
         TextoCentral = GameObject.Find("TextoCentral").GetComponent<TextoCentral>();
 
+
+        if (audioSource == null)
+            audioSource = GetComponent<AudioSource>();
+
+        audioSource.clip = audiotomarobjeto;
+        audioSource.loop = false;
+
+
     }
 
     // Update is called once per frame
     void Update()
     {
-
         if (interactuar.action.WasPressedThisFrame() && dentrodelArea)
         {
+            dentrodelArea = false; // evita recogerlo dos veces
+
             TextoCentral.OcultarTexto();
             Inventario.GUardarEnInventario(nombreObjetoColeccionable);
-            Destroy(gameObject);
 
+            audioSource.Play();
+
+            foreach (var r in GetComponentsInChildren<Renderer>())
+                r.enabled = false;
+            foreach (var c in GetComponents<Collider>())
+                c.enabled = false;
+
+            Destroy(gameObject, audioSource.clip.length);
         }
-
-
     }
 
 
