@@ -26,7 +26,7 @@ public class PlayerController : MonoBehaviour
     public InputActionReference run;
     public InputActionReference agacharse;
     public InputActionReference abrirInventario;
-
+    public InputActionReference clickear;
     //--------------------------------------------//
 
     public GameObject bullet;
@@ -50,7 +50,7 @@ public class PlayerController : MonoBehaviour
         run.action.Enable();
         agacharse.action.Enable();
         abrirInventario.action.Enable();
-
+        clickear.action.Enable();
     }
 
     private void OnDisable()
@@ -62,7 +62,7 @@ public class PlayerController : MonoBehaviour
         run.action.Disable();
         agacharse.action.Disable();
         abrirInventario.action.Disable();
-
+        clickear.action.Disable();
 
     }
 
@@ -98,23 +98,24 @@ public class PlayerController : MonoBehaviour
 
         //---------------------------------------------------//
 
-        //Agacharse
+        //--------------------------Agacharse--------------------------------------//
 
-        // 1. Solo cambia el estado al pulsar
+        //Solo cambia el estado al pulsar
         if (agacharse.action.WasPressedThisFrame())
         {
             agachado = !agachado;
         }
 
-        // 2. Cada frame, acerca la escala al objetivo
+        //Cada frame, acerca la escala al objetivo
         float targetScaleY = agachado ? dimensionesJugador.y / 2 : dimensionesJugador.y;
         float newScaleY = Mathf.Lerp(transform.localScale.y, targetScaleY, Time.deltaTime * velocidadAgachado);
 
         transform.localScale = new Vector3(dimensionesJugador.x, newScaleY, dimensionesJugador.z);
 
+        //-------------------------------------------------------------------------//
 
+        //-------------------- Salto --------------------------------//
 
-        //------------- Salto -------------//
         isGround = controller.isGrounded ||
         Physics.CheckSphere(groundcheck.position, grounRadius, groundLayer, QueryTriggerInteraction.Ignore);
 
@@ -134,11 +135,25 @@ public class PlayerController : MonoBehaviour
         verticalVelocity += gravedad * Time.deltaTime;
         movimiento.y = verticalVelocity;
 
+        //-----------------------------------------------------------//
+
         controller.Move(movimiento * Time.deltaTime);
 
         disparo();
         Interactuar();
-    }
+
+
+        //-----------------Click-----------------------------//
+
+        if (clickear.action.WasPressedThisFrame())
+        {
+            //Debug.Log("click del jugador");
+
+        }
+         //-----------------------------------------------------//
+
+     }
+
 
     private void OnDrawGizmos()
     {
